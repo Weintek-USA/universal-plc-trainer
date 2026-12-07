@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="docs/assets/weintekusa-logo-horizontal.png" alt="WeintekUSA logo" width="240" />
 </p>
@@ -11,6 +10,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Release-Beta-0078F8?style=flat-square" alt="Beta release" />
   <img src="https://img.shields.io/badge/Mode-Internal_simulation-022E68?style=flat-square" alt="Internal simulation mode" />
   <img src="https://img.shields.io/badge/Installation-Not_required-0078F8?style=flat-square" alt="No installation required" />
   <img src="https://img.shields.io/badge/Physical_PLC-Not_required-022E68?style=flat-square" alt="Physical PLC not required" />
@@ -24,7 +24,7 @@
 </p>
 <p align="center">
   <a href="#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
-  <a href="#alpha-testing-and-feedback">Feedback</a> &nbsp;·&nbsp;
+  <a href="#beta-testing-and-feedback">Feedback</a> &nbsp;·&nbsp;
   <a href="#see-also">More guides</a>
 </p>
 
@@ -44,6 +44,9 @@ This guide walks you through **Exercise 1** of the **Universal Virtual PLC Train
 
 The trainer runs **locally in a web browser** from a single file on your computer. You do **not** need a physical PLC, CODESYS, an installer, an internet connection, or industrial equipment. The trainer uses its **built-in PLC simulation** for all steps in this guide.
 
+> [!IMPORTANT]
+> The trainer is an educational simulation. Its wiring feedback is not a substitute for real-world electrical safety procedures or hardware-specific wiring documentation.
+
 | 1. Open | 2. Wire | 3. Operate |
 | :--- | :--- | :--- |
 | Launch the 3D workstation and select **Exercise 1**. | Connect the 24 V supply, push button, PLC I/O, and pilot light. | Check your wiring, press the button, and watch the I/O respond. |
@@ -55,14 +58,14 @@ The trainer runs **locally in a web browser** from a single file on your compute
 
 | Requirement | What you need |
 | :--- | :--- |
-| **Trainer file** | `universal-plc-trainer.html` from the [latest release](../../releases/latest). No companion files are needed for standalone use. |
+| **Trainer file** | `universal-plc-trainer.html` from the [beta release](../../releases). Select the beta release and download the HTML file from its **Assets** section. No companion files are needed for standalone use. |
 | **Web browser** | A current version of Chrome, Edge, Firefox, or Safari. See [Browser compatibility](README.md#browser-compatibility) for testing details. |
 | **3D graphics** | A browser and device with **WebGL** available. Hardware acceleration is recommended. |
 
 **Not required:** Administrator rights, CODESYS, physical PLC hardware, a network connection, or a separate installation.
 
 > [!NOTE]
-> **The trainer is one self-contained HTML file.** It includes the 3D engine, fonts, and exercises. You can move or rename it without breaking standalone mode. The optional `trainer-bridge.js` is used only for [connecting to a real PLC](how-to_connect-plc.md); it is not required for these exercises.
+> **The trainer is one self-contained HTML file.** It includes the 3D engine, fonts, and exercises. You can move or rename it without breaking standalone mode, although this may affect access to saved progress. The optional Node.js bridge described in [Connect the trainer to a PLC](how-to_connect-plc.md) is not required for these exercises.
 
 ## Open the trainer
 
@@ -71,7 +74,7 @@ Choose either method below. **Option A** is recommended for most students; **Opt
 <details open>
 <summary><strong>Option A — Open the HTML file directly (recommended)</strong></summary>
 
-1. **Save the trainer.** Download `universal-plc-trainer.html` from the [latest release](../../releases/latest) and save it anywhere on your computer, such as `Documents/plc-trainer`.
+1. **Save the trainer.** Open the [Releases page](../../releases), select the beta release, and download `universal-plc-trainer.html` from its **Assets** section. Save it in a folder on your computer, such as `Documents/plc-trainer`.
 2. **Launch the workstation.** Double-click the HTML file to open it in your default browser. To use another browser, right-click the file and choose **Open with**.
 
 </details>
@@ -106,7 +109,8 @@ The trainer opens in your browser at a local address similar to `http://127.0.0.
 | **GO TO** | Jump to a station; select the **GO TO** header to collapse the list and make more room. |
 | **Learning panel** | Browse exercises and follow the instructions. Drag the panel aside if it covers equipment. |
 
-3. **Select Exercise 1.** Open the exercise library in the learning panel and choose **Exercise 1 — Wire a push button and light**.
+3. **Use internal simulation.** If you have previously used an external PLC connection, switch back to the built-in PLC simulation before starting this walkthrough.
+4. **Select Exercise 1.** Open the exercise library in the learning panel and choose **Exercise 1 — Wire a push button and light**.
 
 All exercises are available from the start; no prior exercise must be completed to unlock another.
 
@@ -164,9 +168,9 @@ When you finish Exercise 1, you can choose another guided exercise, use Free Pra
 
 | Mode | What you'll do |
 | :--- | :--- |
-| **Guided exercises** | Follow instructions to build and understand additional industrial I/O circuits. |
-| **Free Practice** | Make your own connections without a prescribed circuit. The trainer evaluates wiring and explains incorrect connections. |
-| **Diagnostic scenarios** | Start with a pre-wired bench, observe the symptoms, and find the hidden fault. |
+| **6 guided exercises** | Follow instructions to build and understand industrial I/O circuits, starting with Exercise 1. |
+| **Free Practice** | Make your own connections without a prescribed circuit. Use the wiring feedback to explore how connections affect circuit behavior. |
+| **9 diagnostic scenarios** | Start with a pre-wired bench, observe the symptoms, and find the hidden fault. |
 
 > [!TIP]
 > The trainer's **System** tab provides a glossary, I/O address map, and explanation of the simulation if you encounter unfamiliar terminology.
@@ -201,20 +205,20 @@ Expand the category that best matches what you're seeing.
 
 | Symptom | What to know |
 | :--- | :--- |
-| **Where is my progress kept?** | In the browser you opened the trainer with, on that computer. Reopen it the same way to carry on where you left off. A different browser, a different computer, or private/incognito browsing each start fresh. |
+| **Where is my progress kept?** | Progress is stored locally in your browser. To access previously saved progress, reopen the trainer using the same browser, browser profile, and file location or local server address. Moving or renaming the file, switching browsers, clearing browser data, or using private/incognito mode may prevent access to previous progress. Progress from an earlier release may not carry over. |
 | **I want to start over.** | **SYSTEM → Clear saved progress**. It asks for a second click to confirm, and it cannot be undone. |
 | **RESET WIRING clears the bench.** | This is expected. It removes installed wires **without changing exercise progress**. |
 
 </details>
 
-## Alpha testing and feedback
+## Beta testing and feedback
 
-The **Universal Virtual PLC Trainer V1** is available for alpha testing. Feedback on the exercises, workstation, and overall user experience is welcome.
+The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback from faculty and students on the exercises, workstation, and overall learning experience is welcome. Your feedback helps us identify issues and improve the trainer before future releases.
 
 - **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)** — Report a specific issue, unexpected behavior, or improvement idea.
 - **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)** — Share your experience with usability, learning value, and the trainer as a whole.
 
-For additional assistance, contact [support@weintekusa.com](mailto:support@weintekusa.com) and include a brief description of the issue and any relevant screenshots.
+For additional assistance, contact [support@weintekusa.com](mailto:support@weintekusa.com). Include the trainer version, your browser, the exercise or diagnostic scenario (if applicable), what you expected to happen, what actually happened, and any relevant screenshots.
 
 ## See also
 
