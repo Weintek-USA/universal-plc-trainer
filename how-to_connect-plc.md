@@ -236,8 +236,8 @@ For other technical issues, email [support@weintekusa.com](mailto:support@weinte
 
 The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback on the external PLC connection, bridge setup, and overall trainer experience is welcome.
 
-- **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)** — Report a specific issue, unexpected behavior, or improvement idea.
-- **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)** — Share your overall experience with the trainer, including usability and learning value.
+- **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pagJbd1iTv8ijdDV0/form)** — Share your overall experience with the trainer, including usability and learning value.
+- **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pag2Yl2osVxjfeaaF/form?prefill_Version=Beta+1.0&hide_Version=true)** — Report a specific issue, unexpected behavior, or improvement idea.
 
 ## See also
 
