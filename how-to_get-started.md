@@ -2,7 +2,7 @@
   <img src="docs/assets/weintekusa-logo-horizontal.png" alt="WeintekUSA logo" width="240" />
 </p>
 
-<h1 align="center">Getting Started with the Universal Virtual PLC Trainer</h1>
+<h1 align="center">Getting Started with the Universal PLC Trainer</h1>
 
 <p align="center">
   <strong>Your first circuit, from wiring to working.</strong><br />
@@ -30,17 +30,17 @@
 
 <p align="center">
   <a href="docs/assets/trainer-workstation-exercise1.png">
-    <img src="docs/assets/trainer-workstation-exercise1.png" alt="Universal Virtual PLC Trainer 3D workstation with Exercise 1 selected, showing a power supply, PLC modules, and learning panel" width="650" />
+    <img src="docs/assets/trainer-workstation-exercise1.png" alt="Universal PLC Trainer 3D workstation with Exercise 1 selected, showing a power supply, PLC modules, and learning panel" width="650" />
   </a>
 </p>
 
-<p align="center"><sub>Figure 1. Universal Virtual PLC Trainer workstation with Exercise 1 selected. The learning panel guides students through wiring the 24 VDC power supply to the terminal block.</sub></p>
+<p align="center"><sub>Figure 1. Universal PLC Trainer workstation with Exercise 1 selected. The learning panel guides students through wiring the 24 VDC power supply to the terminal block.</sub></p>
 
 ---
 
 ## Overview
 
-This guide walks you through **Exercise 1** of the **Universal Virtual PLC Trainer**: wire a push button to a PLC input and a pilot light to a PLC output, then press the button to turn on the light.
+This guide walks you through **Exercise 1** of the **Universal PLC Trainer**: wire a push button to a PLC input and a pilot light to a PLC output, then press the button to turn on the light.
 
 The trainer runs **locally in a web browser** from a single file on your computer. You do **not** need a physical PLC, CODESYS, an installer, an internet connection, or industrial equipment. The trainer uses its **built-in PLC simulation** for all steps in this guide.
 
@@ -213,7 +213,7 @@ Expand the category that best matches what you're seeing.
 
 ## Beta testing and feedback
 
-The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback from faculty and students on the exercises, workstation, and overall learning experience is welcome. Your feedback helps us identify issues and improve the trainer before future releases.
+The **Universal PLC Trainer V1** is available for beta testing. Feedback from faculty and students on the exercises, workstation, and overall learning experience is welcome. Your feedback helps us identify issues and improve the trainer before future releases.
 
 - **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)** — Report a specific issue, unexpected behavior, or improvement idea.
 - **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)** — Share your experience with usability, learning value, and the trainer as a whole.
