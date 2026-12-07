@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="docs/assets/weintekusa-logo-horizontal.png" alt="WeintekUSA logo" width="240" />
 </p>
@@ -11,12 +10,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-Alpha-0078F8?style=flat-square" alt="Alpha release" />
+  <img src="https://img.shields.io/badge/Release-Beta-0078F8?style=flat-square" alt="Beta release" />
   <img src="https://img.shields.io/badge/Connection-External_PLC-022E68?style=flat-square" alt="External PLC connection" />
   <img src="https://img.shields.io/badge/Protocol-Modbus_TCP-0078F8?style=flat-square" alt="Modbus TCP" />
   <img src="https://img.shields.io/badge/Bridge-Node.js_22%2B-022E68?style=flat-square" alt="Node.js 22 or later" />
   <img src="https://img.shields.io/badge/TCP_port-502-0078F8?style=flat-square" alt="TCP port 502" />
 </p>
+
 
 <p align="center">
   <a href="#before-you-start"><strong>Requirements</strong></a> &nbsp;·&nbsp;
@@ -26,7 +26,7 @@
 <p align="center">
   <a href="#verify-the-connection">Verify</a> &nbsp;·&nbsp;
   <a href="#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
-  <a href="#alpha-testing-and-feedback">Feedback</a>
+  <a href="#beta-testing-and-feedback">Feedback</a>
 </p>
 
 ---
@@ -54,22 +54,34 @@ flowchart LR
 A browser cannot open the raw TCP socket required for this connection, and the PLC needs to poll a Modbus TCP server. The **bridge** handles that communication: it exposes the trainer's I/O image on **TCP port 502**, serves input values to the PLC, and sends the PLC's coil writes back to the trainer.
 
 > [!IMPORTANT]
-> Configure **CODESYS as a Modbus TCP Client**, not a server. Start the bridge **before** attempting to connect the PLC.
+> Configure **CODESYS as a Modbus TCP Client**, not a server. Start the bridge **before** attempting to connect the PLC. Use a trusted local network for testing; do not expose the Modbus TCP port directly to the internet.
 
 ## Before you start
 
 | Requirement | Details |
 | :--- | :--- |
 | **Virtual PLC Trainer** | Open the trainer in a supported browser. No completed exercises are required. |
-| **Bridge service** | Download the Node.js bridge from the [V1 alpha release](../../releases/tag/v1.0.0-alpha.1). The commands in this guide assume it is saved as `universal-plc-trainer-bridge.js`. No additional Node.js packages are required. |
+| **Bridge service** | Download the Node.js bridge from the [beta release](../../releases). The commands in this guide assume it is saved as `universal-plc-trainer-bridge.js`. No additional Node.js packages are required. |
 | **Node.js** | Version **22 or later**. Verify with `node --version`. |
-| **CODESYS** | **V3.5 SP21 Patch 6 or later** and the **CODESYS Control Win V3 x64** runtime. |
-| **Device package** | The **Modbus TCP Client** device package must be installed in CODESYS. |
-| **Network** | TCP **port 502** must be available on the computer running the bridge. |
+| **CODESYS** | **V3.5 SP22 Patch 5 (64-bit)** is recommended for the beta example project, along with the **CODESYS Control Win V3 x64** runtime on Windows. Earlier versions may also work; see [CODESYS version compatibility](#codesys-version-compatibility). |
+| **Device package** | The appropriate Ethernet and **Modbus TCP Client** device descriptions and libraries must be installed and compatible with your CODESYS environment and runtime. |
+| **Network** | TCP **port 502** (or a configured alternative) must be available on the computer running the bridge and accessible from the PLC runtime. |
 | **Optional project** | [Download the CODESYS example project](codesys/universal-plc-trainer-codesys-v1.project) — a preconfigured project that simplifies the Modbus TCP setup. |
 
 > [!NOTE]
-> The bridge, Node.js, and CODESYS are only needed for **external PLC mode**. The trainer's internal simulation works without them.
+> The bridge and Node.js are required for the external PLC connection described in this guide. CODESYS is used for the example PLC setup. The trainer's internal simulation works without any of them.
+
+### CODESYS version compatibility
+
+The recommended development environment for this beta release is **CODESYS V3.5 SP22 Patch 5 (64-bit)**. Using the same version is recommended when working with the provided example project to minimize configuration changes.
+
+Earlier versions of CODESYS may also be used, provided the selected PLC runtime supports Modbus TCP Client communication. The trainer communicates through standard Modbus TCP and does not require a specific CODESYS development system version for communication.
+
+Depending on the installed version, additional configuration of CODESYS libraries, library placeholders, device descriptions, and compiler settings may be necessary. If the example project opens but reports missing or incompatible dependencies, review the **Library Manager** and device tree, install or select compatible versions, and rebuild the application before downloading it to the PLC.
+
+If your version cannot open the provided `.project` file, use the recommended CODESYS version or follow **Option B — Configure your own CODESYS project** under [Configure the PLC in CODESYS](#configure-the-plc-in-codesys) to recreate the configuration in your installed version. If you have access to a CODESYS version that can open the example project, you may also try saving a separate copy in an older project format using **File → Save As**. This does not guarantee that all project dependencies will be compatible.
+
+Older CODESYS releases have not been individually verified for this beta release.
 
 ## Start the bridge service
 
@@ -86,13 +98,13 @@ node universal-plc-trainer-bridge.js
 The bridge prints its register map and starts listening on **port 502**. **Keep the terminal open:** closing it stops the bridge and disconnects the PLC.
 
 > [!NOTE]
-> **macOS and Linux reserve port 502 for administrators.** If the bridge exits with
+> **Port 502 may require elevated permissions on macOS and Linux.** If the bridge exits with
 > `listen EACCES: permission denied`, start it on a higher port and point the PLC at that port
 > instead — the bridge prints this suggestion itself:
 > ```bash
 > node universal-plc-trainer-bridge.js --modbus-port 5020
 > ```
-> Windows does not have this restriction.
+> Windows does not impose the same low-port privilege restriction.
 
 > [!TIP]
 > To check the bridge before involving a PLC, run `node universal-plc-trainer-bridge.js --demo`. It generates simulated inputs so you can watch values change without a browser or PLC attached.
@@ -111,6 +123,8 @@ The status should now display **BRIDGE ONLY — NO PLC**. This means the trainer
 
 Choose **one** of the two setup paths below. Both result in the PLC polling the Node.js bridge.
 
+If you are using **CODESYS Control Win V3 x64**, ensure that the runtime is installed and started on your Windows computer before scanning for the device or downloading the application. Use a dedicated test project or runtime for the virtual trainer rather than a controller operating physical equipment.
+
 The CODESYS runtime acts as the **Modbus TCP Client**. In the device tree, the **Modbus TCP Server** node beneath it represents the *remote Node.js bridge*; it does not turn the PLC runtime into a server.
 
 ```text
@@ -125,11 +139,11 @@ Device (CODESYS Control Win V3 x64)
 
 The optional example `.project` file in the release is designed to provide a **Modbus TCP Client**, mapped I/O channels, and a simple test program that drives **DO0 from DI0**. Check that its device tree includes the remote **Modbus TCP Server** node shown above.
 
-1. **Open the example project in CODESYS.** The provided setup was developed with **CODESYS 3.5 SP21 Patch 6 (64-bit)**. If a later version prompts you to update the project, review and accept the update. Earlier versions may not be able to open it.
+1. **Open the example project in CODESYS.** The recommended version for the beta example project is **CODESYS V3.5 SP22 Patch 5 (64-bit)**. If your installation prompts you to change the project environment, review the proposed changes and confirm that the selected libraries, devices, and compiler are compatible with your runtime. If you encounter compatibility issues, see [CODESYS version compatibility](#codesys-version-compatibility).
 2. **Select your runtime.** Double-click **Device**, use **Scan Network**, and select the **CODESYS Control Win V3** runtime on your computer.
 3. **Check the Ethernet adapter.** Under **Ethernet**, select the network interface used by the runtime.
 4. **Configure the bridge endpoint.** Open the **Modbus TCP Server** node beneath **Modbus TCP Client**. Set its **Server IP address** to the computer running the bridge and its **Port** to `502` (or the alternate port selected when starting the bridge). If the bridge and runtime run on the same computer, use `127.0.0.1`.
-5. **Confirm the I/O mappings and start the program.** Check the mapped channels, download the application, and start the PLC program. The trainer status should change from **BRIDGE ONLY — NO PLC** to **PLC POLLING**.
+5. **Confirm the I/O mappings and start the program.** Check the mapped channels, build the application, resolve any errors, log in to the selected runtime, download the application, and start the PLC program. The trainer status should change from **BRIDGE ONLY — NO PLC** to **PLC POLLING**.
 
 **Next:** Skip the manual setup and go to [Verify the connection](#verify-the-connection).
 
@@ -142,9 +156,9 @@ The optional example `.project` file in the release is designed to provide a **M
 2. **Add a Modbus TCP Client** under **Ethernet**. This represents the PLC runtime initiating Modbus requests to the bridge.
 3. **Add a Modbus TCP Server** beneath the **Modbus TCP Client**. This child device represents the *remote bridge* and is where you configure the endpoint and channels. CODESYS versions may use older Master/Slave names; this guide uses Client/Server terminology for clarity.
 4. **Enter the bridge address.** Open the child **Modbus TCP Server** node, then set **Server IP address** to the computer running the bridge and **Port** to `502` (or your selected alternate port). Use `127.0.0.1` when the bridge and runtime are on the same computer.
-5. **Configure the Modbus channels and I/O mapping.** On the server node, add channels for the signals your program uses and map them to PLC variables. For a basic test, configure a **Read Discrete Inputs** channel for **DI0** (function code 02, offset 0) and a coil-write channel for **DO0** (function code 05 or 15, offset 0). Use the [register map](#modbus-register-map) below and the map printed at bridge startup.
+5. **Configure the Modbus channels and I/O mapping.** On the server node, add channels for the signals your program uses and map them to PLC variables. For a basic test, configure a **Read Discrete Inputs** channel for **DI0** (function code 02, offset 0) and a coil-write channel for **DO0** (function code 05 or 15, offset 0). Configure the read and write channels for cyclic communication so the PLC continues to exchange I/O values with the bridge. Use the [register map](#modbus-register-map) below and the map printed at bridge startup.
 6. **Create the test logic.** Read **DI0** and use it to control **DO0**. This verifies the communication before you add more advanced logic.
-7. **Download and run the program.** The trainer status should change from **BRIDGE ONLY — NO PLC** to **PLC POLLING**.
+7. **Build, download, and run the program.** Confirm that the project compiles without errors, log in to your selected runtime, download the application, and start it. The trainer status should change from **BRIDGE ONLY — NO PLC** to **PLC POLLING**.
 
 </details>
 
@@ -166,7 +180,7 @@ The optional example `.project` file in the release is designed to provide a **M
 
 Once the trainer says **PLC POLLING**, confirm that both sides see the same values.
 
-1. **Operate the bench.** Switch the trainer to **Operate** mode and press its push button. If your test program copies **DI0 to DO0**, the pilot light should turn on while the button is held.
+1. **Operate the bench.** Select the push-button and pilot-light exercise, complete the required power and signal wiring, switch the trainer to **Operate** mode, and press its push button. If your test program copies **DI0 to DO0**, the pilot light should turn on while the button is held and turn off when it is released.
 2. **Compare the I/O.** Open the trainer's **PLC & I/O** tab and watch the signal values change. Compare them with the corresponding values in CODESYS. Any disagreement may indicate an addressing or mapping problem.
 3. **Return to internal mode when finished.** Press **EXTERNAL PLC** again. The trainer resumes its built-in simulation; you may leave the bridge running or stop it.
 
@@ -184,7 +198,7 @@ If the setup does not behave as expected, expand the relevant section.
 | :--- | :--- |
 | **The bridge exits with a version or syntax error.** | Node.js may be older than **22**. Check `node --version` and update if needed. |
 | **The address or port is already in use.** | Another process, such as a Modbus tool or a previous bridge instance, is holding **TCP port 502**. Close that process and restart the bridge. |
-| **The bridge reports a permission error on startup.** | Port **502** is privileged on macOS and Linux. Start the bridge with `--modbus-port 5020` and point the PLC at that port instead. Windows is unaffected. |
+| **The bridge reports a permission error on startup.** | Port **502** may require elevated permissions on macOS and Linux. Start the bridge with `--modbus-port 5020` and point the PLC at that port instead. Windows does not impose the same low-port privilege restriction. |
 | **The trainer shows NO BRIDGE after selecting EXTERNAL PLC.** | It cannot reach the bridge. Confirm the bridge is still running in its terminal, then check local firewall or browser restrictions. |
 | **The trainer stays on BRIDGE ONLY — NO PLC.** | The PLC is not polling. Verify that the runtime is running, the bridge endpoint is configured on the **Modbus TCP Server** child node, and the client has an active polling channel. |
 | **The connection drops during use.** | The bridge terminal may have closed, the computer may have slept, or the network path may have changed. Restart the bridge and select **EXTERNAL PLC** again. |
@@ -196,8 +210,10 @@ If the setup does not behave as expected, expand the relevant section.
 
 | Symptom | Likely cause and fix |
 | :--- | :--- |
-| **CODESYS cannot open the provided project.** | The installed CODESYS version is older than the project's version. Use **3.5 SP21 Patch 6** or later. |
-| **A device in the tree is unresolved or missing.** | Install the required CODESYS Modbus TCP device packages, then reopen the project. |
+| **CODESYS cannot open the provided project.** | The project storage format may be newer than your installed CODESYS version. Try **V3.5 SP22 Patch 5 (64-bit)**, or manually configure your own project using Option B. |
+| **A device in the tree is unresolved or missing.** | Install the required Ethernet and Modbus TCP device descriptions or select versions compatible with your CODESYS installation and runtime. Recheck the I/O mappings after changing devices. |
+| **A library or library placeholder cannot be resolved.** | Open **Library Manager** and install the missing libraries or resolve the placeholders to compatible versions. Rebuild the application to check for errors. |
+| **The project reports a compiler or version compatibility error.** | Review the project environment and select a compiler version supported by your development system and target runtime. If dependencies remain incompatible, use the recommended CODESYS version or recreate the project using Option B. |
 | **CODESYS reports no gateway or cannot find the device.** | The project may still reference the original runtime. Open **Device → Scan network** and choose your local **Control Win V3** instance. |
 | **The Modbus client is offline or times out.** | Check the **Server IP address** and port on the child **Modbus TCP Server** node, firewall access, and whether the bridge is running. |
 | **The runtime stops after a period of operation.** | An unlicensed **CODESYS Control Win V3** runtime stops when its demo period expires. Restart the runtime. |
@@ -214,11 +230,11 @@ If the setup does not behave as expected, expand the relevant section.
 
 </details>
 
-For other technical issues, email [support@weintekusa.com](mailto:support@weintekusa.com) with **what you did, what you expected, and what happened**. If possible, include the **bridge's startup output** and a screenshot of the trainer's **PLC & I/O** tab.
+For other technical issues, email [support@weintekusa.com](mailto:support@weintekusa.com) with **what you did, what you expected, and what happened**. If possible, include your **CODESYS development system and runtime versions**, the **bridge's startup output**, and a screenshot of the trainer's **PLC & I/O** tab.
 
-## Alpha testing and feedback
+## Beta testing and feedback
 
-The **Universal Virtual PLC Trainer V1** is available for alpha testing. Feedback on the external PLC connection, bridge setup, and overall trainer experience is welcome.
+The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback on the external PLC connection, bridge setup, and overall trainer experience is welcome.
 
 - **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)** — Report a specific issue, unexpected behavior, or improvement idea.
 - **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)** — Share your overall experience with the trainer, including usability and learning value.
