@@ -12,14 +12,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-V1-022E68?style=flat-square" alt="Version V1" />
-  <img src="https://img.shields.io/badge/Release-Alpha-0078F8?style=flat-square" alt="Alpha release" />
+  <img src="https://img.shields.io/badge/Release-Alpha-0078F8?style=flat-square" alt="Beta release" />
   <img src="https://img.shields.io/badge/Guided_exercises-6-0078F8?style=flat-square" alt="6 guided exercises" />
   <img src="https://img.shields.io/badge/Fault_scenarios-9-022E68?style=flat-square" alt="9 diagnostic scenarios" />
   <img src="https://img.shields.io/badge/Hardware-Not_required-0078F8?style=flat-square" alt="No physical hardware required" />
 </p>
 
 <p align="center">
-  <sub>Published by <strong>Weintek USA</strong> · Alpha release · November 12, 2026</sub>
+  <sub>Published by <strong>Weintek USA</strong> · Beta release · December 7, 2026</sub>
 </p>
 
 <p align="center">
@@ -46,15 +46,6 @@ Commit the screenshot to the specified path (or update the path) before enabling
 
 ---
 
-## Alpha testing and feedback
-
-**Version V1 is available for alpha testing.** Test the exercises, explore the workstation, and share what works well or needs improvement. Feedback on the overall trainer and individual issues is welcome.
-
-- **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)** — Use this form for a specific bug, unexpected behavior, or improvement idea.
-- **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)** — Share your general experience with the trainer, including usability, learning value, and overall impressions.
-
-Both forms collect feedback on the **Universal Virtual PLC Trainer as a whole**. Thank you for helping improve this alpha release.
-
 ## Overview
 
 The **Universal Virtual PLC Trainer** is a browser-based learning environment for practicing industrial control wiring. Connect components in a 3D workstation and see how the simulated electrical system responds: correct circuits operate, wiring mistakes cause realistic symptoms, and modeled hazardous connections are flagged.
@@ -72,7 +63,7 @@ It teaches how PLC inputs and outputs connect to push buttons, sensors, transmit
 
 **No installation, admin access, network connection, or physical PLC is required for the built-in simulation.**
 
-1. **Download `universal-plc-trainer.html`** from the [V1 alpha release](../../releases/tag/v1.0.0-alpha.1). Use the release page, not the file view in the repository — GitHub serves `.html` files as plain text, so a link from the file list shows you the source code instead of the trainer.
+1. **Download `universal-plc-trainer.html`** from the [V1 beta release](../../releases/tag/v1.0.0-beta.1). Use the release page, not the file view in the repository — GitHub serves `.html` files as plain text, so a link from the file list shows you the source code instead of the trainer.
 2. **Open it.** Double-click the file, or right-click and choose **Open with** to pick a different browser.
 3. **Choose an exercise.** When the 3D workstation appears, open the exercise library in the learning panel and start with **Exercise 1 — Wire a push button and light**.
 
@@ -162,7 +153,7 @@ If something doesn't work as expected, open the common issues below.
 
 | Issue | What to try |
 | :--- | :--- |
-| **The browser shows a wall of code instead of the trainer.** | The file was opened from a repository link rather than downloaded. Get it from the [V1 alpha release](../../releases/tag/v1.0.0-alpha.1) and save it to your computer first. |
+| **The browser shows a wall of code instead of the trainer.** | The file was opened from a repository link rather than downloaded. Get it from the [V1 beta release](../../releases/tag/v1.0.0-beta.1) and save it to your computer first. |
 | **The page loads, but the workstation is blank.** | WebGL is unavailable or blocked. Try another supported browser; see [Browser compatibility](#browser-compatibility). |
 | **The trainer will not open at all.** | Make sure the download finished — the file is about 1 MB. A truncated download shows a blank or broken page. |
 
@@ -189,10 +180,10 @@ support below.
 
 **Support for this free product includes installation and startup issues, defect reports, and questions about using the trainer and its exercises.**
 
-Alpha tester feedback is welcome, whether it concerns a specific issue or the overall experience with the trainer.
+Beta tester feedback is welcome, whether it concerns a specific issue or the overall experience with the trainer.
 
-- **Bug reports and feature requests:** [Submit a specific issue or suggestion](https://airtable.com/app4aD7d8dUZWlUT0/pagLJnoYMYpbd6UyK/form)
-- **General feedback:** [Submit an overall trainer review](https://airtable.com/app4aD7d8dUZWlUT0/pageaZrlMt8toMNYm/form)
+- **Bug reports and feature requests:** [Submit a specific issue or suggestion](https://airtable.com/app4aD7d8dUZWlUT0/pag2Yl2osVxjfeaaF/form?prefill_Version=Beta+1.0&hide_Version=true)
+- **General feedback:** [Submit an overall trainer review](https://airtable.com/app4aD7d8dUZWlUT0/pagJbd1iTv8ijdDV0/form)
 - **Community questions:** [WeintekUSA Forum](https://forum.weintekusa.com/)
 - **Direct support:** [support@weintekusa.com](mailto:support@weintekusa.com)
 - **Getting started:** [Getting-started guide](how-to_get-started.md)
@@ -203,5 +194,5 @@ Because this release is distributed as a **compiled build rather than source cod
 
 Copyright © 2026 Weintek USA. All rights reserved.
 
-This project is currently released for alpha testing. Adoption of the GNU General Public License v3.0 (GPLv3) is pending. Until a license is formally adopted, all rights remain reserved by Weintek USA.
+This project is currently released for beta testing. Adoption of the GNU General Public License v3.0 (GPLv3) is pending. Until a license is formally adopted, all rights remain reserved by Weintek USA.
 
