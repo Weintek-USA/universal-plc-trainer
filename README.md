@@ -12,7 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-V1-022E68?style=flat-square" alt="Version V1" />
-  <img src="https://img.shields.io/badge/Release-Alpha-0078F8?style=flat-square" alt="Beta release" />
+  <img src="https://img.shields.io/badge/Release-Beta-0078F8?style=flat-square" alt="Beta release" />
   <img src="https://img.shields.io/badge/Guided_exercises-6-0078F8?style=flat-square" alt="6 guided exercises" />
   <img src="https://img.shields.io/badge/Fault_scenarios-9-022E68?style=flat-square" alt="9 diagnostic scenarios" />
   <img src="https://img.shields.io/badge/Hardware-Not_required-0078F8?style=flat-square" alt="No physical hardware required" />
