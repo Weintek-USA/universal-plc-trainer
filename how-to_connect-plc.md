@@ -2,7 +2,7 @@
   <img src="docs/assets/weintekusa-logo-horizontal.png" alt="WeintekUSA logo" width="240" />
 </p>
 
-<h1 align="center">Connect the Universal Virtual PLC Trainer to a PLC</h1>
+<h1 align="center">Connect the Universal PLC Trainer to a PLC</h1>
 
 <p align="center">
   <strong>Bring your own PLC logic into the virtual workstation.</strong><br />
@@ -230,11 +230,11 @@ If the setup does not behave as expected, expand the relevant section.
 
 </details>
 
-For other technical issues, email [support@weintekusa.com](mailto:support@weintekusa.com) with **what you did, what you expected, and what happened**. If possible, include your **CODESYS development system and runtime versions**, the **bridge's startup output**, and a screenshot of the trainer's **PLC & I/O** tab.
+
 
 ## Beta testing and feedback
 
-The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback on the external PLC connection, bridge setup, and overall trainer experience is welcome.
+The **Universal PLC Trainer V1** is available for beta testing. Feedback on the external PLC connection, bridge setup, and overall trainer experience is welcome.
 
 - **[Submit an overall review](https://airtable.com/app4aD7d8dUZWlUT0/pagJbd1iTv8ijdDV0/form)** — Share your overall experience with the trainer, including usability and learning value.
 - **[Report a fault or request a feature](https://airtable.com/app4aD7d8dUZWlUT0/pag2Yl2osVxjfeaaF/form?prefill_Version=Beta+1.0&hide_Version=true)** — Report a specific issue, unexpected behavior, or improvement idea.
@@ -250,4 +250,4 @@ The **Universal Virtual PLC Trainer V1** is available for beta testing. Feedback
 
 ---
 
-<p align="center"><sub>Universal Virtual PLC Trainer · Published by <strong>Weintek USA</strong></sub></p>
+<p align="center"><sub>Universal PLC Trainer · Published by <strong>Weintek USA</strong></sub></p>
